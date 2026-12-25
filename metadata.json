@@ -1,0 +1,8 @@
+{
+  "name": "USHMI.exe",
+  "description": "A 75-page Ethereal Romance interactive digital diary, letter library, and playful universe crafted by Muhammad Ibrahim (Muharib) for Ushmi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
