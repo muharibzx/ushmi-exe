@@ -15,7 +15,7 @@ import {
   evaluateSareeAudit,
 } from './timeAndMath';
 import { PAGES, CHAPTERS } from '../data/pages';
-import { LNGSHOT_PLAYLIST } from '../data/musicPlaylist';
+import { BACKGROUND_MUSIC_PLAYLIST, LNGSHOT_PLAYLIST } from '../data/musicPlaylist';
 import {
   COMPLIMENTS,
   ROASTS,
@@ -743,3 +743,9 @@ test('LNGSHOT playlist has official tracks in exact required order with valid Yo
   }
 });
 
+
+test('background music playlist has 13 tracks ending with Bare Minimum', () => {
+  assert.equal(BACKGROUND_MUSIC_PLAYLIST.length, 13);
+  assert.equal(BACKGROUND_MUSIC_PLAYLIST[12].title, 'Базовый минимум (Bare Minimum)');
+  assert.equal(BACKGROUND_MUSIC_PLAYLIST[12].artist, 'Sabi & Mia Boyka');
+});

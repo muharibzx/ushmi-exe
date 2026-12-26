@@ -12,7 +12,7 @@ import {
   ListMusic,
   Disc3,
 } from 'lucide-react';
-import { LNGSHOT_PLAYLIST, SongTrack } from '../data/musicPlaylist';
+import { BACKGROUND_MUSIC_PLAYLIST, SongTrack } from '../data/musicPlaylist';
 
 declare global {
   interface Window {
@@ -46,21 +46,21 @@ export function BackgroundMusicPlayer() {
   volumeRef.current = volume;
   isMutedRef.current = isMuted;
 
-  const currentTrack: SongTrack = LNGSHOT_PLAYLIST[currentTrackIndex];
+  const currentTrack: SongTrack = BACKGROUND_MUSIC_PLAYLIST[currentTrackIndex];
 
   // Helper to load next track (loops back to 0 at the end)
   const handleNextTrack = (autoplay = true) => {
-    const nextIndex = (currentTrackIndexRef.current + 1) % LNGSHOT_PLAYLIST.length;
+    const nextIndex = (currentTrackIndexRef.current + 1) % BACKGROUND_MUSIC_PLAYLIST.length;
     currentTrackIndexRef.current = nextIndex;
     setCurrentTrackIndex(nextIndex);
 
     if (playerRef.current && isReadyRef.current) {
       try {
         if (autoplay) {
-          playerRef.current.loadVideoById(LNGSHOT_PLAYLIST[nextIndex].videoId);
+          playerRef.current.loadVideoById(BACKGROUND_MUSIC_PLAYLIST[nextIndex].videoId);
           setIsPlaying(true);
         } else {
-          playerRef.current.cueVideoById(LNGSHOT_PLAYLIST[nextIndex].videoId);
+          playerRef.current.cueVideoById(BACKGROUND_MUSIC_PLAYLIST[nextIndex].videoId);
         }
       } catch (err) {
         console.warn('Error loading next track:', err);
@@ -76,7 +76,7 @@ export function BackgroundMusicPlayer() {
 
     if (playerRef.current && isReadyRef.current) {
       try {
-        playerRef.current.loadVideoById(LNGSHOT_PLAYLIST[index].videoId);
+        playerRef.current.loadVideoById(BACKGROUND_MUSIC_PLAYLIST[index].videoId);
         setIsPlaying(true);
       } catch (err) {
         console.warn('Error selecting track:', err);
@@ -159,7 +159,7 @@ export function BackgroundMusicPlayer() {
       playerRef.current = new window.YT.Player('bg-music-yt-player', {
         height: '200',
         width: '200',
-        videoId: LNGSHOT_PLAYLIST[0].videoId,
+        videoId: BACKGROUND_MUSIC_PLAYLIST[0].videoId,
         playerVars: {
           autoplay: 0,
           controls: 0,
@@ -330,7 +330,7 @@ export function BackgroundMusicPlayer() {
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
                 <span className="text-[10px] font-semibold tracking-wider uppercase text-[#C5A77B]">
-                  LNGSHOT · {currentTrackIndex + 1}/{LNGSHOT_PLAYLIST.length}
+                  {currentTrack.artist} · {currentTrackIndex + 1}/{BACKGROUND_MUSIC_PLAYLIST.length}
                 </span>
                 {isPlaying && (
                   <span className="flex items-center gap-0.5">
@@ -342,7 +342,7 @@ export function BackgroundMusicPlayer() {
               </div>
               <div
                 className="truncate font-heading text-sm font-semibold text-[#59464B]"
-                title={`${currentTrack.title} by LNGSHOT`}
+                title={`${currentTrack.title} by ${currentTrack.artist}`}
               >
                 {currentTrack.title}
               </div>
@@ -454,7 +454,7 @@ export function BackgroundMusicPlayer() {
               {/* Track list drawer */}
               {showTracklist && (
                 <div className="max-h-44 space-y-1 overflow-y-auto rounded-xl border border-[#E8D8CB]/80 bg-[#FFF]/70 p-1.5 text-xs">
-                  {LNGSHOT_PLAYLIST.map((track, idx) => {
+                  {BACKGROUND_MUSIC_PLAYLIST.map((track, idx) => {
                     const isSelected = idx === currentTrackIndex;
                     return (
                       <button
